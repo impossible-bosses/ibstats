@@ -60,12 +60,7 @@ function scrollToBossFromHash()
 		hash = hash.substring(1);
 	}
 
-	for (b in BOSS) {
-		if (hash == BOSS[b]) {
-			document.getElementById(hash).scrollIntoView();
-			break;
-		}
-	}
+	if (DISPLAY_BOSSES.includes(hash)) document.getElementById(hash)?.scrollIntoView();
 }
 
 function numberSeparateThousands(x, sep)
@@ -118,14 +113,14 @@ function secondsToTimestamp(seconds)
 	return str;
 }
 
-function generateHtmlBossFrame(boss, left, titleRight, innerHtml, pathToRoot)
+function generateHtmlBossFrame(boss, left, titleRight, innerHtml, pathToRoot, difficulty = DIFFICULTY.N)
 {
 	let html = "";
-	html += `<div id="${boss}" class="bossBackground" style="background-color: ${BOSS_COLORS[boss]}60;">`;
-	html += `<img class="${left ? "left" : "right"}" src="${pathToRoot}/images/etch-${boss}.png"/>`;
+	html += `<div id="${boss}" class="bossBackground" style="background-color: ${displayBossColor(boss)}60;">`;
+	if (!EXTRA_BOSSES[boss]) html += `<img class="${left ? "left" : "right"}" src="${pathToRoot}/images/etch-${boss}.png"/>`;
 	html += `<div class="thinWrapper">`;
 	html += `<div class="bossTitle">`;
-	html += `<h2 class="bossTitleLeft"><a href="${pathToRoot}/boss/?b=${boss}&d=Normal">${getBossLongName(boss)}</a></h2>`;
+	html += `<h2 class="bossTitleLeft"><a href="${pathToRoot}/boss/?b=${boss}&d=${encodeURIComponent(difficulty)}">${displayBossName(boss)}</a></h2>`;
 	html += `<h2 class="bossTitleRight">${titleRight}</h2>`;
 	html += `</div>`;
 	html += `<hr class="rowLighter" style="height: 4px;">`;
@@ -262,4 +257,71 @@ function generateHtmlGamesList(replays, homePath, players=null, player=null)
 	html += `</tbody>`;
 	html += `</table>`;
 	return html;
+}
+// Presentation only. Never add alternate encounters to BOSS or campaign kill counts.
+const EXTRA_BOSSES = {
+    wind: {label:"Vaelor", title:"Vaelor, the Gale Reaver", color:"#258B93", slot:"brute"},
+    patios: {label:"Patio &amp; Noway", title:"Patio &amp; Noway, Architects of Disaster", color:"#988C2F", slot:"druid"},
+    sylvanas: {label:"Sylvanas", title:"Sylvanas", color:"#854BAA", slot:"ancient"},
+    ilgynoth: {label:"Ilgynoth", title:"Ilgynoth, the Heart of Ruin", color:"#B32352"}
+};
+const DISPLAY_BOSSES = BOSSES_SORTED.flatMap(id => [
+    id, ...Object.keys(EXTRA_BOSSES).filter(key => EXTRA_BOSSES[key].slot === id)
+]).concat("ilgynoth");
+
+function displayBossName(id) {
+    return EXTRA_BOSSES[id]?.title ?? getBossLongName(id);
+}
+function displayBossColor(id) {
+    return EXTRA_BOSSES[id]?.color ?? BOSS_COLORS[id];
+}
+
+// Final attempt determines clear time. W3MMD totals span all attempts.
+function encounterTimes(record) {
+    const starts = record.startTimes.filter(Number.isFinite).sort((a,b)=>a-b);
+    const wipes = [...new Set(record.wipeTimes.filter(Number.isFinite))].sort((a,b)=>a-b);
+    const kill = record.killTime;
+    const valid = Number.isFinite(kill) && starts.length && starts.at(-1) < kill &&
+        (!wipes.length || wipes.at(-1) < starts.at(-1));
+    const ends = [...wipes, kill];
+    const complete = valid && ends.length === starts.length && starts.every((start,i) =>
+        start < ends[i] && (!i || ends[i-1] <= start));
+    return {startTimes:starts, wipeTimes:wipes, killTime:valid ? kill : null,
+        activeSeconds:complete ? starts.reduce((sum,t,i)=>sum+ends[i]-t,0) : null};
+}
+
+// Read both the cached JSON and the direct WC3Stats parser output without
+// modifying either. Use the exact replay name before applying display aliases.
+function displayReplay(replay) {
+    const extra = replay?.extensionData?.bosses;
+    if (!extra) return replay;
+    const bosses = {...replay.bosses};
+    const players = replay.players.map(p=>({...p,statsBoss:{...p.statsBoss},statsOverall:{...p.statsOverall}}));
+    for (const [id, meta] of Object.entries(EXTRA_BOSSES)) {
+        const record = extra[id];
+        if (!record?.recorded) continue;
+        const times = encounterTimes(record);
+        if (!times.startTimes.length && !times.wipeTimes.length && !Number.isFinite(record.killTime)) continue;
+        bosses[id] = times;
+        const byName = new Map(record.players.map(p=>[p.name,p.stats]));
+        for (const p of players) {
+            const stats = byName.get(p.name) ?? {};
+            p.statsBoss[id] = stats;
+            // Stock aliases can contain a second copy of the same fight.
+            const stock = p.statsBoss[meta.slot];
+            if (replay.remakeData || (stock?.deaths != null && !bosses[meta.slot]?.startTimes?.length)) continue;
+            for (const k of Object.keys(p.statsOverall)) {
+                if (Number.isFinite(stats[k])) p.statsOverall[k] = (p.statsOverall[k] ?? 0) + stats[k];
+            }
+        }
+    }
+    return {...replay, bosses, players};
+}
+
+function bossDefaultDifficulty(id, replays) {
+    if (id === "ilgynoth") return DIFFICULTY.H;
+    if (!EXTRA_BOSSES[id]) return DIFFICULTY.N;
+    const runs = replays.filter(r=>r.bosses[id]?.killTime != null);
+    return runs.some(r=>r.difficulty === DIFFICULTY.N) ? DIFFICULTY.N :
+        runs[0]?.difficulty ?? DIFFICULTY.N;
 }

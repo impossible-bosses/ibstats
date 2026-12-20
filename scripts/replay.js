@@ -144,11 +144,13 @@ function compareDifficulties(d1, d2)
 
 function mapFileToVersion(file)
 {
-	if (file === "Impossible.Bosses.v1.13.0.w3x") return MAP_VERSION.V1_13_0;
-	if (file === "Impossible.Bosses.v1.13.5.w3x") return MAP_VERSION.V1_13_5;
-	if (file === "Impossible.Bosses.v1.13.3.w3x") return MAP_VERSION.V1_13_3;
-	if (file === "Impossible.Bosses.v1.13.2.w3x") return MAP_VERSION.V1_13_2;
-	if (file === "Impossible.Bosses.v1.13.1.w3x" || /^IB_1\.13\.1_R\d+_(NORMAL|DEBUG)_TEST\.w3x$/i.test(file)) return MAP_VERSION.V1_13_1;
+	// Preserve stored IDs (1135 = 1.13.5) without mapping 1.13.10 to 1.14.0.
+	const release = /^Impossible\.Bosses\.v1\.13\.(0|[1-9][0-9]*)\.w3x$/.exec(file);
+	if (release) {
+		const id = Number("113" + release[1]);
+		return Number.isSafeInteger(id) ? id : null;
+	}
+	if (/^IB_1\.13\.1_R\d+_(NORMAL|DEBUG)_TEST\.w3x$/i.test(file)) return MAP_VERSION.V1_13_1;
 	if (file == "Impossible.Bosses.v1.10.5.w3x" || file == "Impossible.Bosses.v1.10.5 (1).w3x" || file == "Impossible.Bosses.v1.10.5-ent.w3x" || file == "Impossible.Bosses.v1.10.5_1.28Fix.w3x") {
 		return MAP_VERSION.V1_10_5;
 	}
@@ -331,13 +333,16 @@ function classToIconPath(c, imagesPath)
 	return path;
 }
 
+function release113Patch(id) {
+	if (!Number.isSafeInteger(id)) return null;
+	const match = /^113(0|[1-9][0-9]*)$/.exec(String(id));
+	return match ? Number(match[1]) : null;
+}
+
 function mapVersionToString(v)
 {
-	if (v === MAP_VERSION.V1_13_0) return "1.13.0";
-	if (v === MAP_VERSION.V1_13_1) return "1.13.1";
-	if (v === MAP_VERSION.V1_13_5) return "1.13.5";
-	if (v === MAP_VERSION.V1_13_3) return "1.13.3";
-	if (v === MAP_VERSION.V1_13_2) return "1.13.2";
+	const patch = release113Patch(v);
+	if (patch !== null) return "1.13." + patch;
 	if (v == MAP_VERSION.V1_10_5) {
 		return "1.10.5";
 	}
@@ -511,7 +516,7 @@ function parseWc3StatsPlayerData(data)
 function parseExtensionData(game, mapVersion) {
  const definitions = {sylvanas: 'Sylvanas', wind: 'Wind boss', ilgynoth: 'Ilgynoth'};
  // The official map publishes the Gaia replacement under the W3MMD key patios.
- if(mapVersion===MAP_VERSION.V1_13_5) definitions.patios='Architects of Disaster (Tinker & Alchemist)';
+ if(release113Patch(mapVersion)>=5) definitions.patios='Patio & Noway, Architects of Disaster';
  const bosses = Object.fromEntries(Object.entries(definitions).map(([id,name]) => [id,
   {name, recorded:false, startTimes:[], wipeTimes:[], killTime:null, players:[]}]));
  const baseEvents=[],unmappedEvents=[];
@@ -553,7 +558,7 @@ function parseWc3StatsReplayData(data)
 {
 	let game = data.body.data.game;
 	const mapVersion = mapFileToVersion(game.map);
-	const campaignRules = mapVersion === MAP_VERSION.V1_13_5 || mapVersion === MAP_VERSION.V1_13_3 || mapVersion === MAP_VERSION.V1_13_2 || (mapVersion === MAP_VERSION.V1_13_1 &&
+	const campaignRules = release113Patch(mapVersion) >= 2 || (mapVersion === MAP_VERSION.V1_13_1 &&
 		game.players.some(player => String(player.variables?.ibCampaignRules) === "11"));
 	let extensionData = null;
 	if (mapVersion >= 1130) {

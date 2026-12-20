@@ -161,9 +161,15 @@ assert.equal(bossPage.collect([parse(duoRetry)], 'patios', 'Normal')[0].duration
 const vm = require('node:vm');
 const fs = require('node:fs');
 const view = {document:{}, $:()=>({ready(){}})};
-vm.runInNewContext(fs.readFileSync(require.resolve('../scripts/htmlgen-game'), 'utf8'), view);
-assert.match(view.generateHtmlTinker(normalDuo), /Cleared in 133s/);
-assert.equal(view.generateHtmlTinker(parse(gaia)), '');
+for (const script of ['replay','player','rankings','htmlgen-common','htmlgen-game']) {
+    view.window = {};
+    vm.runInNewContext(fs.readFileSync(require.resolve('../scripts/'+script), 'utf8'), view);
+}
+function renderGame(game) {
+    return view.generateHtml({[game.id]:game}, [], game.id, true);
+}
+assert.match(renderGame(normalDuo), /id="patios"[\s\S]*2:13/);
+assert.doesNotMatch(renderGame(parse(gaia)), /id="patios"/);
 const lost = architects('Normal');
 const g = lost.body.data.game;
 g.events = g.events.filter(e => e.time < 1313);
@@ -171,7 +177,46 @@ for (const player of g.players) player.flags = ['loser'];
 add(lost, 'patios', 'bossWipe', 1313);
 const defeatDuo = parse(lost);
 assert.equal(defeatDuo.bossKills, 4);
-assert.match(view.generateHtmlTinker(defeatDuo), /Wipe recorded/);
+assert.match(renderGame(defeatDuo), /Wipe recorded/);
+
+function ui(page) {
+    const context = {window:{}, document:{}, $:()=>({ready(){}}), Chart:{defaults:{}}};
+    for (const script of ['replay','player','rankings','htmlgen-common','htmlgen-'+page]) {
+        vm.runInNewContext(fs.readFileSync(require.resolve('../scripts/'+script), 'utf8'), context);
+    }
+    return context;
+}
+const charts = ui('boss');
+const leaders = ui('home');
+const four = parse(hardDuo);
+const before = JSON.stringify(four);
+const encounters = view.displayReplay(four);
+const html = renderGame(four);
+for (const id of ['wind','patios','sylvanas','ilgynoth']) {
+    assert.ok(html.includes('id="'+id+'"'));
+    const list = [1,2,3,4].map(n => ({...encounters, id:n, playedOn:n}));
+    const board = leaders.generateHtmlBoss(list, [], id);
+    for (const n of [1,2,3]) assert.ok(board.includes('game?id='+n+'#'+id));
+    assert.ok(!board.includes('game?id=4#'+id));
+}
+assert.equal(JSON.stringify(four), before);
+const screenshot = structuredClone(normalDuo);
+screenshot.id = 857061;
+screenshot.difficulty = 'Easy';
+screenshot.extensionData.bosses.wind = {recorded:true,startTimes:[10],wipeTimes:[],killTime:127,
+    players:[{name:screenshot.players[0].name,stats:{dmg:1970,hl:11132.364,deaths:2}}]};
+const vaelor = charts.generateHtmlAndCharts([screenshot], [], 'wind', 'Easy');
+assert.equal(vaelor.charts.length,4);
+const points = n => vaelor.charts[n].config.data.datasets.flatMap(d=>d.data);
+assert.equal(points(0).length,1);
+assert.equal(points(0)[0].x,1970/117);
+assert.equal(points(1)[0].x,11132.364/117);
+assert.equal(points(2).length,0);
+assert.equal(charts.generateHtmlAndCharts([screenshot], [], 'wind', 'Hard').charts.length,0);
+const retryView = view.displayReplay(parse(duoRetry));
+assert.equal(view.statFunctionKillTime(retryView,null,'patios'),73);
+assert.equal(view.statFunctionDps(retryView,0,'patios'),2432/(50+73));
+assert.equal(view.statFunctionDps(view.displayReplay(defeatDuo),0,'patios'),null);
 
 require('node:test')('refresh retries official 1.13.5 without overwriting stored games', async () => {
     const {recover} = require('../refresh');
@@ -184,3 +229,25 @@ require('node:test')('refresh retries official 1.13.5 without overwriting stored
     assert.deepEqual(results.data[1], stored[1]);
     assert.equal(results.data[id].extensionData.bosses.patios.killTime, 1313);
 });
+
+const browser = {window:{}};
+vm.runInNewContext(fs.readFileSync(require.resolve('../scripts/replay'), 'utf8'), browser);
+for (const patch of [0, 1, 2, 3, 4, 5, 6, 9, 10, 22, 100]) {
+    const file = 'Impossible.Bosses.v1.13.' + patch + '.w3x';
+    const id = browser.mapFileToVersion(file);
+    assert.equal(browser.mapVersionToString(id), '1.13.' + patch);
+    if (patch < 2) continue;
+    const input = patch >= 5 ? architects('Normal') : releasedCampaign('winner','Normal');
+    input.body.data.game.map = file;
+    const parsed = parse(input);
+    assert.equal(parsed.bossKills, 10);
+    assert.equal(parsed.mapVersion, id);
+    assert.equal(!!parsed.extensionData.bosses.patios, patch >= 5);
+    const hardInput = structuredClone(hardDuo);
+    hardInput.body.data.game.map = file;
+    if (patch >= 5) assert.equal(parse(hardInput).bossKills, 11);
+}
+for (const suffix of ['5_DEBUG','5_MortarTimingTest','5a','10_test','99999999999999999999999']) {
+    assert.equal(browser.mapFileToVersion('Impossible.Bosses.v1.13.'+suffix+'.w3x'), null);
+}
+assert.equal(browser.mapFileToVersion('Impossible.Bosses.v1.14.0.w3x'), null);

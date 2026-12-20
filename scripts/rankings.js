@@ -3,60 +3,21 @@ function statFunctionKillTime(replay, playerIndex, boss)
 	return replayGetBossKillTime(replay, boss);
 }
 
-function statFunctionDps(replay, playerIndex, boss)
+function bossRate(replay, i, boss, field, scale = 1)
 {
-	const killTime = replayGetBossKillTime(replay, boss);
-	if (killTime == null) {
-		return null;
-	}
-	return replay.players[playerIndex].statsBoss[boss].dmg / killTime;
+    const record = replay.bosses[boss];
+    const seconds = record && "activeSeconds" in record ? record.activeSeconds : replayGetBossKillTime(replay, boss);
+    const value = replay.players[i].statsBoss[boss]?.[field];
+    return seconds > 0 && Number.isFinite(value) ? value * scale / seconds : null;
 }
 
-function statFunctionHps(replay, playerIndex, boss)
-{
-	const killTime = replayGetBossKillTime(replay, boss);
-	if (killTime == null) {
-		return null;
-	}
-	return replay.players[playerIndex].statsBoss[boss].hl / killTime;
-}
-
-function statFunctionDegen(replay, playerIndex, boss)
-{
-	return replay.players[playerIndex].statsBoss[boss].degen;
-}
-
-function statFunctionDegenPerSec(replay, playerIndex, boss)
-{
-	const killTime = replayGetBossKillTime(replay, boss);
-	if (killTime == null) {
-		return null;
-	}
-	return statFunctionDegen(replay, playerIndex, boss) / killTime;
-}
-
-function statFunctionDeaths(replay, playerIndex, boss)
-{
-	return replay.players[playerIndex].statsBoss[boss].deaths;
-}
-
-function statFunctionAddKills(replay, playerIndex, boss)
-{
-	return replay.players[playerIndex].statsBoss[boss].addKills;
-}
-
-function statFunctionAddKillsPerMin(replay, playerIndex, boss)
-{
-	const killTime = replayGetBossKillTime(replay, boss);
-	if (killTime == null) {
-		return null;
-	}
-	const ak = statFunctionAddKills(replay, playerIndex, boss);
-	if (ak == null) {
-		return null;
-	}
-	return ak / killTime * 60;
-}
+function statFunctionDps(r,i,b) { return bossRate(r,i,b,"dmg"); }
+function statFunctionHps(r,i,b) { return bossRate(r,i,b,"hl"); }
+function statFunctionDegen(r,i,b) { return r.players[i].statsBoss[b]?.degen ?? null; }
+function statFunctionDegenPerSec(r,i,b) { return bossRate(r,i,b,"degen"); }
+function statFunctionDeaths(r,i,b) { return r.players[i].statsBoss[b]?.deaths ?? null; }
+function statFunctionAddKills(r,i,b) { return r.players[i].statsBoss[b]?.addKills ?? null; }
+function statFunctionAddKillsPerMin(r,i,b) { return bossRate(r,i,b,"addKills",60); }
 
 function getTopDifficultyStats(replaysDescending, players, boss, c, statFunction, descending)
 {
@@ -67,7 +28,7 @@ function getTopDifficultyStats(replaysDescending, players, boss, c, statFunction
 
 	for (let i = 0; i < replaysDescending.length; i++) {
 		const replay = replaysDescending[i];
-		if (replay.bossKills == null) {
+		if (replay.bossKills == null || (replay.bosses[boss]?.activeSeconds !== undefined && replay.bosses[boss].killTime == null)) {
 			continue;
 		}
 		if (!isBossInDifficulty(boss, replay.difficulty)) {

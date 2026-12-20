@@ -14,7 +14,7 @@ function generateStatScatterHistogram(replayList, players, boss, statFunction, t
     for (const replay of replayList) {
         for (let i = 0; i < replay.players.length; i++) {
             const value = statFunction(replay, i, boss);
-            if (value !== null) {
+            if (Number.isFinite(value)) {
                 const p = replay.players[i];
                 const player = getPlayerFromAlias(players, p.name);
                 statByClass[p.class].push({
@@ -71,7 +71,7 @@ function generateStatScatterHistogram(replayList, players, boss, statFunction, t
                     y: {
                         display: false,
                         min: 0,
-                        max: 11,
+                        max: CLASSES_SORTED.length + 0.5,
                     }
                 },
                 plugins: {
@@ -124,22 +124,22 @@ function generateHtmlAndCharts(replays, players, boss, diff)
         if (!isBossInDifficulty(boss, replay.difficulty)) {
             continue;
         }
-        replayList.push(replay);
+        replayList.push(displayReplay(replay));
     }
 
     let html = "";
     let charts = [];
-    html += `<div style="background-color: ${BOSS_COLORS[boss]}20">`;
+    html += `<div style="background-color: ${displayBossColor(boss)}20">`;
     html += `<p class="backButton"><a href="..">&lt; BACK</a></p>`;
-    html += `<img src="../images/etch-${boss}.png" style="position: absolute; top: 0; left: 0; width: 20%;"/>`;
+    if (!EXTRA_BOSSES[boss]) html += `<img src="../images/etch-${boss}.png" style="position: absolute; top: 0; left: 0; width: 20%;"/>`;
     html += `<div style="height: 80pt;"></div>`;
     // html += `<br><br><br><br><br><br><br>`;
 
     html += `<p style="text-align: center;">.`;
-    for (const b of BOSSES_SORTED) {
-        html += ` <a href="./?b=${b}&d=${diff}">${b}</a> .`;
+    for (const b of DISPLAY_BOSSES) {
+        const target = b === "ilgynoth" ? DIFFICULTY.H : diff;
+        html += ` <a href="./?b=${b}&d=${encodeURIComponent(target)}">${EXTRA_BOSSES[b]?.label ?? b}</a> .`;
     }
-    html += ` <a href="./?b=wind&d=${encodeURIComponent(diff)}">Vaelor</a> . <a href="./?b=patios&d=${encodeURIComponent(diff)}">Tinker &amp; Alchemist</a> . <a href="./?b=sylvanas&d=${encodeURIComponent(diff)}">Sylvanas</a> . <a href="./?b=ilgynoth&d=${encodeURIComponent(diff)}">Ilgynoth</a> .`;
     html += `</p>`;
     html += `<p style="text-align: center;">.`;
     for (const d of DIFFICULTIES_SORTED) {
@@ -148,14 +148,18 @@ function generateHtmlAndCharts(replays, players, boss, diff)
     html += `</p>`;
     html += `<hr class="rowLighter" style="width: 50%; height: 4px;">`;
 
-    html += `<h1>${getBossLongName(boss)}</h1>`;
+    html += `<h1>${displayBossName(boss)}</h1>`;
     html += `<h4>Difficulty: ${diff}</h4>`;
 
-    html += generateStatScatterHistogram(replayList, players, boss, statFunctionDps, "DPS", charts);
-    html += generateStatScatterHistogram(replayList, players, boss, statFunctionHps, "HPS", charts);
-    html += generateStatScatterHistogram(replayList, players, boss, statFunctionDegenPerSec, "Degen / sec", charts);
-    html += generateStatScatterHistogram(replayList, players, boss, statFunctionAddKillsPerMin, "Add Kills / min", charts);
-
+    if (EXTRA_BOSSES[boss] && !replayList.some(r=>r.bosses[boss]?.activeSeconds > 0)) {
+        html += '<p style="text-align:center">No complete combat times recorded for this difficulty.</p>';
+    } else {
+        html += generateStatScatterHistogram(replayList, players, boss, statFunctionDps, "DPS", charts);
+        html += generateStatScatterHistogram(replayList, players, boss, statFunctionHps, "HPS", charts);
+        html += generateStatScatterHistogram(replayList, players, boss, statFunctionDegenPerSec, "Degen / sec", charts);
+        html += generateStatScatterHistogram(replayList, players, boss, statFunctionAddKillsPerMin, "Add Kills / min", charts);
+    }
+    if (EXTRA_BOSSES[boss]) html += '<div class="thinWrapper" id="encounterRecords"></div>';
     html += `</div>`;
 
     return {
@@ -169,6 +173,9 @@ function generateHtmlFromGlobals()
     let htmlAndCharts = generateHtmlAndCharts(replays_, players_, boss_, diff_);
     everything.innerHTML = htmlAndCharts.html;
 
+    if (EXTRA_BOSSES[boss_]) {
+        IBExtensionBossPage.render(document.getElementById("encounterRecords"), replays_, boss_, diff_);
+    }
     charts_ = {};
     for (const chart of htmlAndCharts.charts) {
         const canvas = document.getElementById(chart.canvasId);
@@ -187,14 +194,8 @@ $(document).ready(function() {
         window.location.href = '../';
     }
 
-    const selectedBoss = urlParams.get("b");
-    if (Object.hasOwn(IBExtensionBossPage.names, selectedBoss)) {
-        const difficulty = urlParams.get('d');
-        if (!DIFFICULTIES_SORTED.includes(difficulty)) {
-            everything.textContent = 'Unknown difficulty.';
-            return;
-        }
-        IBExtensionBossPage.load(everything, selectedBoss, difficulty);
+    if (!DISPLAY_BOSSES.includes(urlParams.get("b")) || !DIFFICULTIES_SORTED.includes(urlParams.get("d"))) {
+        everything.textContent = "Unknown boss or difficulty.";
         return;
     }
     const boss = urlParams.get("b");

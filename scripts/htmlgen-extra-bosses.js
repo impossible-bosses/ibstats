@@ -11,7 +11,7 @@
     const own=boss.players.find(p=>resolve(p.name)===player);
     let duration=null;
     if(boss.killTime!=null){const starts=boss.startTimes.filter(t=>t<=boss.killTime);if(starts.length)duration=boss.killTime-Math.max(...starts);}
-    result.push({replayId:replay.id,playedOn:replay.playedOn,boss:id,name:boss.name,recorded:boss.recorded,
+    result.push({replayId:replay.id,playedOn:replay.playedOn,boss:id,name:id==='patios'?'Patio & Noway, Architects of Disaster':boss.name,recorded:boss.recorded,
      status:!boss.recorded?'No dedicated telemetry':boss.killTime!=null?'Cleared':boss.wipeTimes.length?'Wipe recorded':'Result not confirmed',
      attempts:boss.startTimes.length,wipes:boss.wipeTimes.length,duration,stats:own?.stats||{},baseClear:!!replay.baseClear?.confirmed});
    }
