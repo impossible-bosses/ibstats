@@ -2010036,5 +2010036,2780 @@
             "unmappedEvents": []
         },
         "terminalOutcome": "loser"
+    },
+    "866518": {
+        "id": 866518,
+        "name": "Impossible Bosses",
+        "wc3Version": 2,
+        "mapVersion": 1135,
+        "host": "Kobold#21573",
+        "length": 2906,
+        "playedOn": 1797772659,
+        "win": false,
+        "difficulty": "Moderate",
+        "continues": true,
+        "players": [
+            {
+                "name": "Kobold#21573",
+                "isHost": true,
+                "slot": 0,
+                "color": 0,
+                "apm": 155,
+                "class": "Warrior",
+                "health": 0,
+                "mana": 1,
+                "ability": 1,
+                "ms": 5,
+                "coins": 5,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 7,
+                    "dmg": 11317.076000000001,
+                    "hl": 0,
+                    "hlr": 63374.566,
+                    "hlrSw": null,
+                    "degen": 1764,
+                    "addKills": 18,
+                    "counterCast": 8,
+                    "counterHit": 4
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 1467.679,
+                        "hl": 0,
+                        "hlr": 950,
+                        "hlrSw": null,
+                        "degen": 100,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 1
+                    },
+                    "water": {
+                        "deaths": 2,
+                        "dmg": 912.4,
+                        "hl": 0,
+                        "hlr": 2855.516,
+                        "hlrSw": null,
+                        "degen": 100,
+                        "addKills": 6,
+                        "counterCast": 1,
+                        "counterHit": 1
+                    },
+                    "brute": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "thunder": {
+                        "deaths": 3,
+                        "dmg": 1350.5,
+                        "hl": 0,
+                        "hlr": 8677.776,
+                        "hlrSw": null,
+                        "degen": 226,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 3303.499,
+                        "hl": 0,
+                        "hlr": 36146.293,
+                        "hlrSw": null,
+                        "degen": 599,
+                        "addKills": 9,
+                        "counterCast": 2,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 1630.1,
+                        "hl": 0,
+                        "hlr": 6689.981,
+                        "hlrSw": null,
+                        "degen": 300,
+                        "addKills": 3,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 1,
+                        "dmg": 2652.898,
+                        "hl": 0,
+                        "hlr": 8055,
+                        "hlrSw": null,
+                        "degen": 439,
+                        "addKills": 0,
+                        "counterCast": 3,
+                        "counterHit": 2
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "ë¨¹ìë² ì§ë°#3184",
+                "isHost": false,
+                "slot": 1,
+                "color": 1,
+                "apm": 110,
+                "class": "Warlock",
+                "health": 0,
+                "mana": 1,
+                "ability": 6,
+                "ms": 0,
+                "coins": 4,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 7,
+                    "dmg": 25558.882,
+                    "hl": 0,
+                    "hlr": 36667.214,
+                    "hlrSw": null,
+                    "degen": 6836,
+                    "addKills": 6,
+                    "counterCast": 5,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 3633.24,
+                        "hl": 0,
+                        "hlr": 8733.531,
+                        "hlrSw": null,
+                        "degen": 523,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 1,
+                        "dmg": 4592.37,
+                        "hl": 0,
+                        "hlr": 4775,
+                        "hlrSw": null,
+                        "degen": 1181,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "thunder": {
+                        "deaths": 2,
+                        "dmg": 1655.384,
+                        "hl": 0,
+                        "hlr": 3475,
+                        "hlrSw": null,
+                        "degen": 470,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 4302.527,
+                        "hl": 0,
+                        "hlr": 5494.283,
+                        "hlrSw": null,
+                        "degen": 2332,
+                        "addKills": 2,
+                        "counterCast": 1,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 2,
+                        "dmg": 4606.896,
+                        "hl": 0,
+                        "hlr": 2120.015,
+                        "hlrSw": null,
+                        "degen": 920,
+                        "addKills": 4,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 1,
+                        "dmg": 6768.465,
+                        "hl": 0,
+                        "hlr": 12069.385,
+                        "hlrSw": null,
+                        "degen": 1410,
+                        "addKills": 0,
+                        "counterCast": 3,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "SinJinWan#21506",
+                "isHost": false,
+                "slot": 2,
+                "color": 2,
+                "apm": 166,
+                "class": "Druid",
+                "health": 2,
+                "mana": 2,
+                "ability": 3,
+                "ms": 5,
+                "coins": 9,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 4,
+                    "dmg": 32776.986000000004,
+                    "hl": 25801.464,
+                    "hlr": 38271.388999999996,
+                    "hlrSw": null,
+                    "degen": 1524,
+                    "addKills": 6,
+                    "counterCast": 2,
+                    "counterHit": 1
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 2606.199,
+                        "hl": 0,
+                        "hlr": 0,
+                        "hlrSw": null,
+                        "degen": 110,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 3,
+                        "dmg": 4050.749,
+                        "hl": 2600,
+                        "hlr": 2600,
+                        "hlrSw": null,
+                        "degen": 200,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "thunder": {
+                        "deaths": 0,
+                        "dmg": 4287.25,
+                        "hl": 4500,
+                        "hlr": 5450,
+                        "hlrSw": null,
+                        "degen": 185,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 1
+                    },
+                    "druid": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "shadow": {
+                        "deaths": 0,
+                        "dmg": 7629.884,
+                        "hl": 11090.731,
+                        "hlr": 15040.73,
+                        "hlrSw": null,
+                        "degen": 320,
+                        "addKills": 3,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 7187.504,
+                        "hl": 500,
+                        "hlr": 4744.927,
+                        "hlrSw": null,
+                        "degen": 394,
+                        "addKills": 3,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 1,
+                        "dmg": 7015.4,
+                        "hl": 7110.733,
+                        "hlr": 10435.732,
+                        "hlrSw": null,
+                        "degen": 315,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "wirmyom#1605",
+                "isHost": false,
+                "slot": 3,
+                "color": 3,
+                "apm": 91,
+                "class": "Paladin",
+                "health": 2,
+                "mana": 1,
+                "ability": 0,
+                "ms": 5,
+                "coins": 3,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 4,
+                    "dmg": 14592.994000000002,
+                    "hl": 116306.149,
+                    "hlr": 38721.935,
+                    "hlrSw": null,
+                    "degen": 4010,
+                    "addKills": 5,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 1482.8,
+                        "hl": 6000,
+                        "hlr": 1200,
+                        "hlrSw": null,
+                        "degen": 276,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 3,
+                        "dmg": 2008.1,
+                        "hl": 12799.998,
+                        "hlr": 2400,
+                        "hlrSw": null,
+                        "degen": 317,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "thunder": {
+                        "deaths": 1,
+                        "dmg": 1248.6,
+                        "hl": 11899.999,
+                        "hlr": 9148.132,
+                        "hlrSw": null,
+                        "degen": 80,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "shadow": {
+                        "deaths": 0,
+                        "dmg": 4029.6,
+                        "hl": 47648.469,
+                        "hlr": 15423.803,
+                        "hlrSw": null,
+                        "degen": 1254,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 2930.8,
+                        "hl": 6750.55,
+                        "hlr": 1400,
+                        "hlrSw": null,
+                        "degen": 1149,
+                        "addKills": 3,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 0,
+                        "dmg": 2893.094,
+                        "hl": 31207.133,
+                        "hlr": 9150,
+                        "hlrSw": null,
+                        "degen": 934,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "Miracle#1912",
+                "isHost": false,
+                "slot": 4,
+                "color": 4,
+                "apm": 406,
+                "class": "Priest",
+                "health": 1,
+                "mana": 2,
+                "ability": 0,
+                "ms": 4,
+                "coins": 0,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 7,
+                    "dmg": 3153.75,
+                    "hl": 161395.985,
+                    "hlr": 28012.998999999996,
+                    "hlrSw": null,
+                    "degen": 249,
+                    "addKills": 1,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 500,
+                        "hl": 10546.876,
+                        "hlr": 1425,
+                        "hlrSw": null,
+                        "degen": 48,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 3,
+                        "dmg": 500,
+                        "hl": 1621.083,
+                        "hlr": 0,
+                        "hlrSw": null,
+                        "degen": 48,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "thunder": {
+                        "deaths": 1,
+                        "dmg": 500,
+                        "hl": 36357.949,
+                        "hlr": 3450,
+                        "hlrSw": null,
+                        "degen": 48,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 1545.75,
+                        "hl": 63115.527,
+                        "hlr": 10345.095,
+                        "hlrSw": null,
+                        "degen": 57,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 1,
+                        "dmg": 60,
+                        "hl": 16898.777,
+                        "hlr": 3863.484,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 1,
+                        "dmg": 48,
+                        "hl": 32855.773,
+                        "hlr": 8929.42,
+                        "hlrSw": null,
+                        "degen": 48,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "Vespr#1315",
+                "isHost": false,
+                "slot": 5,
+                "color": 5,
+                "apm": 136,
+                "class": "Fire Mage",
+                "health": 0,
+                "mana": 1,
+                "ability": 6,
+                "ms": 2,
+                "coins": 1,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 5,
+                    "dmg": 22373.86,
+                    "hl": 0,
+                    "hlr": 32273.467,
+                    "hlrSw": null,
+                    "degen": 372,
+                    "addKills": 48,
+                    "counterCast": 9,
+                    "counterHit": 6
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 808.68,
+                        "hl": 0,
+                        "hlr": 2056.432,
+                        "hlrSw": null,
+                        "degen": 40,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 3038.899,
+                        "hl": 0,
+                        "hlr": 3800,
+                        "hlrSw": null,
+                        "degen": 40,
+                        "addKills": 8,
+                        "counterCast": 2,
+                        "counterHit": 1
+                    },
+                    "brute": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "thunder": {
+                        "deaths": 2,
+                        "dmg": 4656.057,
+                        "hl": 0,
+                        "hlr": 7677.854,
+                        "hlrSw": null,
+                        "degen": 112,
+                        "addKills": 3,
+                        "counterCast": 2,
+                        "counterHit": 2
+                    },
+                    "druid": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "shadow": {
+                        "deaths": 2,
+                        "dmg": 3550.35,
+                        "hl": 0,
+                        "hlr": 8680.527,
+                        "hlrSw": null,
+                        "degen": 40,
+                        "addKills": 34,
+                        "counterCast": 2,
+                        "counterHit": 2
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 3640.099,
+                        "hl": 0,
+                        "hlr": 1884.046,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 3,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 1,
+                        "dmg": 6679.775,
+                        "hl": 0,
+                        "hlr": 8174.608,
+                        "hlrSw": null,
+                        "degen": 140,
+                        "addKills": 0,
+                        "counterCast": 2,
+                        "counterHit": 1
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "crazyworld#3393",
+                "isHost": false,
+                "slot": 6,
+                "color": 6,
+                "apm": 165,
+                "class": "Ice Mage",
+                "health": 0,
+                "mana": 1,
+                "ability": 0,
+                "ms": 3,
+                "coins": 4,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 2,
+                    "dmg": 27180.394,
+                    "hl": 33729.96,
+                    "hlr": 58027.102999999996,
+                    "hlrSw": null,
+                    "degen": 430,
+                    "addKills": 163,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 3602.099,
+                        "hl": 6030.95,
+                        "hlr": 6708.422,
+                        "hlrSw": null,
+                        "degen": 65,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 0,
+                        "hl": 2655.516,
+                        "hlr": 1200,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 23,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "thunder": {
+                        "deaths": 0,
+                        "dmg": 5111.149,
+                        "hl": 4708.63,
+                        "hlr": 8038.629,
+                        "hlrSw": null,
+                        "degen": 80,
+                        "addKills": 3,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "shadow": {
+                        "deaths": 2,
+                        "dmg": 6858,
+                        "hl": 5693.124,
+                        "hlr": 18644.213,
+                        "hlrSw": null,
+                        "degen": 110,
+                        "addKills": 63,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 2022.6,
+                        "hl": 8365.139,
+                        "hlr": 10735.371,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 74,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 0,
+                        "dmg": 9586.546,
+                        "hl": 6276.601,
+                        "hlr": 12700.468,
+                        "hlrSw": null,
+                        "degen": 175,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "chocobear#21639",
+                "isHost": false,
+                "slot": 7,
+                "color": 7,
+                "apm": 139,
+                "class": "Rogue",
+                "health": 2,
+                "mana": 0,
+                "ability": 4,
+                "ms": 0,
+                "coins": 4,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 6,
+                    "dmg": 53605.614,
+                    "hl": 0,
+                    "hlr": 41884.928,
+                    "hlrSw": null,
+                    "degen": 3355,
+                    "addKills": 6,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 4986.078,
+                        "hl": 0,
+                        "hlr": 1504.44,
+                        "hlrSw": null,
+                        "degen": 302,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 1,
+                        "dmg": 5999.948,
+                        "hl": 0,
+                        "hlr": 2046.083,
+                        "hlrSw": null,
+                        "degen": 328,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "thunder": {
+                        "deaths": 2,
+                        "dmg": 6336.572,
+                        "hl": 0,
+                        "hlr": 11549.199,
+                        "hlrSw": null,
+                        "degen": 298,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 9554.596,
+                        "hl": 0,
+                        "hlr": 17772.92,
+                        "hlrSw": null,
+                        "degen": 769,
+                        "addKills": 5,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 18012.08,
+                        "hl": 0,
+                        "hlr": 1076.646,
+                        "hlrSw": null,
+                        "degen": 1060,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 2,
+                        "dmg": 8716.34,
+                        "hl": 0,
+                        "hlr": 7935.64,
+                        "hlrSw": null,
+                        "degen": 598,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            }
+        ],
+        "bosses": {
+            "fire": {
+                "startTimes": [
+                    98
+                ],
+                "wipeTimes": [],
+                "killTime": 156
+            },
+            "water": {
+                "startTimes": [
+                    219
+                ],
+                "wipeTimes": [],
+                "killTime": 384
+            },
+            "brute": {
+                "startTimes": [],
+                "wipeTimes": [],
+                "killTime": null
+            },
+            "thunder": {
+                "startTimes": [
+                    974
+                ],
+                "wipeTimes": [],
+                "killTime": 1168
+            },
+            "druid": {
+                "startTimes": [],
+                "wipeTimes": [],
+                "killTime": null
+            },
+            "shadow": {
+                "startTimes": [
+                    2315
+                ],
+                "wipeTimes": [],
+                "killTime": 2662
+            },
+            "ice": {
+                "startTimes": [
+                    1753,
+                    2037
+                ],
+                "wipeTimes": [
+                    1970
+                ],
+                "killTime": 2251
+            },
+            "light": {
+                "startTimes": [
+                    1418
+                ],
+                "wipeTimes": [],
+                "killTime": 1688
+            },
+            "ancient": {
+                "startTimes": [],
+                "wipeTimes": [],
+                "killTime": null
+            },
+            "demonic": {
+                "startTimes": [],
+                "wipeTimes": [],
+                "killTime": null
+            }
+        },
+        "bossKills": 8,
+        "totalWipes": 3,
+        "remakeData": false,
+        "incomplete": false,
+        "extensionData": {
+            "schema": 1,
+            "bosses": {
+                "sylvanas": {
+                    "name": "Sylvanas",
+                    "recorded": true,
+                    "startTimes": [
+                        2726
+                    ],
+                    "wipeTimes": [
+                        2944
+                    ],
+                    "killTime": null,
+                    "players": [
+                        {
+                            "name": "Kobold#21573",
+                            "stats": {
+                                "deaths": 2,
+                                "dmg": 728,
+                                "hl": 0,
+                                "hlr": 9184.439,
+                                "degen": 100,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "ë¨¹ìë² ì§ë°#3184",
+                            "stats": {
+                                "deaths": 3,
+                                "dmg": 1841.92,
+                                "hl": 0,
+                                "hlr": 803.423,
+                                "degen": 100,
+                                "addKills": null,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "SinJinWan#21506",
+                            "stats": {
+                                "deaths": 3,
+                                "dmg": 2696,
+                                "hl": 4400,
+                                "hlr": 6280,
+                                "degen": 25,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "wirmyom#1605",
+                            "stats": {
+                                "deaths": 3,
+                                "dmg": 1412,
+                                "hl": 32299.996,
+                                "hlr": 25455,
+                                "degen": null,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "Miracle#1912",
+                            "stats": {
+                                "deaths": 5,
+                                "dmg": 600,
+                                "hl": 24419.301,
+                                "hlr": 14146.44,
+                                "degen": 48,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "Vespr#1315",
+                            "stats": {
+                                "deaths": 3,
+                                "dmg": 1559.6,
+                                "hl": 0,
+                                "hlr": null,
+                                "degen": 31,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "crazyworld#3393",
+                            "stats": {
+                                "deaths": 2,
+                                "dmg": 1113.8,
+                                "hl": 5380.85,
+                                "hlr": 7055.849,
+                                "degen": 425,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "chocobear#21639",
+                            "stats": {
+                                "deaths": 3,
+                                "dmg": 2130,
+                                "hl": null,
+                                "hlr": 1900,
+                                "degen": 30,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        }
+                    ]
+                },
+                "wind": {
+                    "name": "Wind boss",
+                    "recorded": true,
+                    "startTimes": [
+                        447,
+                        747
+                    ],
+                    "wipeTimes": [
+                        691
+                    ],
+                    "killTime": 910,
+                    "players": [
+                        {
+                            "name": "Kobold#21573",
+                            "stats": {
+                                "deaths": 2,
+                                "dmg": 5404.298,
+                                "hl": 0,
+                                "hlr": 16869.279,
+                                "degen": 372,
+                                "addKills": 0,
+                                "counterCast": 4,
+                                "counterHit": 4
+                            }
+                        },
+                        {
+                            "name": "ë¨¹ìë² ì§ë°#3184",
+                            "stats": {
+                                "deaths": 6,
+                                "dmg": 9334.271,
+                                "hl": 0,
+                                "hlr": 10930.293,
+                                "degen": 1847,
+                                "addKills": 0,
+                                "counterCast": 2,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "SinJinWan#21506",
+                            "stats": {
+                                "deaths": 3,
+                                "dmg": 10110.394,
+                                "hl": 14118.109,
+                                "hlr": 17729.998,
+                                "degen": 270,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "wirmyom#1605",
+                            "stats": {
+                                "deaths": 5,
+                                "dmg": 3730.999,
+                                "hl": 43699.988,
+                                "hlr": 40306.535,
+                                "degen": 661,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "Miracle#1912",
+                            "stats": {
+                                "deaths": 3,
+                                "dmg": 1000,
+                                "hl": 65461.844,
+                                "hlr": 12622.422,
+                                "degen": 40,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "Vespr#1315",
+                            "stats": {
+                                "deaths": 7,
+                                "dmg": 9116.788,
+                                "hl": 0,
+                                "hlr": 11789.757,
+                                "degen": 174,
+                                "addKills": 0,
+                                "counterCast": 4,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "crazyworld#3393",
+                            "stats": {
+                                "deaths": 6,
+                                "dmg": 7424.499,
+                                "hl": 900,
+                                "hlr": 7614.572,
+                                "degen": 129,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        },
+                        {
+                            "name": "chocobear#21639",
+                            "stats": {
+                                "deaths": 5,
+                                "dmg": 5334.506,
+                                "hl": 0,
+                                "hlr": 6317.111,
+                                "degen": 206,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0
+                            }
+                        }
+                    ]
+                },
+                "ilgynoth": {
+                    "name": "Ilgynoth",
+                    "recorded": false,
+                    "startTimes": [],
+                    "wipeTimes": [],
+                    "killTime": null,
+                    "players": []
+                },
+                "patios": {
+                    "name": "Patio & Noway, Architects of Disaster",
+                    "recorded": true,
+                    "startTimes": [
+                        1239
+                    ],
+                    "wipeTimes": [],
+                    "killTime": 1353,
+                    "players": [
+                        {
+                            "name": "Kobold#21573",
+                            "stats": {
+                                "deaths": 1,
+                                "dmg": 1507.187,
+                                "hl": 0,
+                                "hlr": 9963.505,
+                                "degen": 174,
+                                "addKills": 0,
+                                "counterCast": 2,
+                                "counterHit": 0,
+                                "bossTime": 109.15
+                            }
+                        },
+                        {
+                            "name": "ë¨¹ìë² ì§ë°#3184",
+                            "stats": {
+                                "deaths": 1,
+                                "dmg": 3515.721,
+                                "hl": 0,
+                                "hlr": 2150,
+                                "degen": 413,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0,
+                                "bossTime": 109.15
+                            }
+                        },
+                        {
+                            "name": "SinJinWan#21506",
+                            "stats": {
+                                "deaths": 1,
+                                "dmg": 3485.718,
+                                "hl": 3340.289,
+                                "hlr": 3340.289,
+                                "degen": 90,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0,
+                                "bossTime": 109.15
+                            }
+                        },
+                        {
+                            "name": "wirmyom#1605",
+                            "stats": {
+                                "deaths": 0,
+                                "dmg": 2122,
+                                "hl": 14496.999,
+                                "hlr": 8075,
+                                "degen": 242,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0,
+                                "bossTime": 109.15
+                            }
+                        },
+                        {
+                            "name": "Miracle#1912",
+                            "stats": {
+                                "deaths": 1,
+                                "dmg": 500,
+                                "hl": 23759.658,
+                                "hlr": 5565.825,
+                                "degen": 20,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0,
+                                "bossTime": 109.15
+                            }
+                        },
+                        {
+                            "name": "Vespr#1315",
+                            "stats": {
+                                "deaths": 2,
+                                "dmg": 3360.5,
+                                "hl": 0,
+                                "hlr": 4812.074,
+                                "degen": 16,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0,
+                                "bossTime": 109.15
+                            }
+                        },
+                        {
+                            "name": "crazyworld#3393",
+                            "stats": {
+                                "deaths": 0,
+                                "dmg": 4778.199,
+                                "hl": 4231.785,
+                                "hlr": 9110.387,
+                                "degen": 50,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0,
+                                "bossTime": 109.15
+                            }
+                        },
+                        {
+                            "name": "chocobear#21639",
+                            "stats": {
+                                "deaths": 1,
+                                "dmg": 3762.78,
+                                "hl": 0,
+                                "hlr": 2811.655,
+                                "degen": 138,
+                                "addKills": 0,
+                                "counterCast": 0,
+                                "counterHit": 0,
+                                "bossTime": 109.15
+                            }
+                        }
+                    ]
+                }
+            },
+            "unmappedEvents": []
+        },
+        "terminalOutcome": "loser"
+    },
+    "866527": {
+        "id": 866527,
+        "name": "Impossible",
+        "wc3Version": 2,
+        "mapVersion": 1135,
+        "host": "Kobold#21573",
+        "length": 1566,
+        "playedOn": 1797774573,
+        "win": true,
+        "difficulty": "Very Easy",
+        "continues": true,
+        "players": [
+            {
+                "name": "Kobold#21573",
+                "isHost": true,
+                "slot": 0,
+                "color": 0,
+                "apm": 98,
+                "class": "Rogue",
+                "health": 3,
+                "mana": 0,
+                "ability": 11,
+                "ms": 0,
+                "coins": 5,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 9,
+                    "dmg": 44422.05,
+                    "hl": 0,
+                    "hlr": 28285.196,
+                    "hlrSw": null,
+                    "degen": 1368,
+                    "addKills": 8,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 1,
+                        "dmg": 4682.5,
+                        "hl": 0,
+                        "hlr": 813.928,
+                        "hlrSw": null,
+                        "degen": 184,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 5047.5,
+                        "hl": 0,
+                        "hlr": 1356.229,
+                        "hlrSw": null,
+                        "degen": 96,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": 1,
+                        "dmg": 1636.406,
+                        "hl": 0,
+                        "hlr": 4318.281,
+                        "hlrSw": null,
+                        "degen": 136,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "thunder": {
+                        "deaths": 1,
+                        "dmg": 8201.998,
+                        "hl": 0,
+                        "hlr": 1426,
+                        "hlrSw": null,
+                        "degen": 230,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": 2,
+                        "dmg": 7477.998,
+                        "hl": 0,
+                        "hlr": 6943.391,
+                        "hlrSw": null,
+                        "degen": 192,
+                        "addKills": 2,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 3339.149,
+                        "hl": 0,
+                        "hlr": 9621.584,
+                        "hlrSw": null,
+                        "degen": 200,
+                        "addKills": 6,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 1,
+                        "dmg": 5687.5,
+                        "hl": 0,
+                        "hlr": 579.783,
+                        "hlrSw": null,
+                        "degen": 124,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 2,
+                        "dmg": 8348.999,
+                        "hl": 0,
+                        "hlr": 3226,
+                        "hlrSw": null,
+                        "degen": 206,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "ë¨¹ìë² ì§ë°#3184",
+                "isHost": false,
+                "slot": 1,
+                "color": 1,
+                "apm": 95,
+                "class": "Fire Mage",
+                "health": 0,
+                "mana": 1,
+                "ability": 13,
+                "ms": 2,
+                "coins": 3,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 4,
+                    "dmg": 46527.126,
+                    "hl": 0,
+                    "hlr": 19424.984,
+                    "hlrSw": null,
+                    "degen": 726,
+                    "addKills": 7,
+                    "counterCast": 5,
+                    "counterHit": 5
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 683.6,
+                        "hl": 0,
+                        "hlr": 1722.672,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 4961.4,
+                        "hl": 0,
+                        "hlr": 0,
+                        "hlrSw": null,
+                        "degen": 72,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": 0,
+                        "dmg": 8755.049,
+                        "hl": 0,
+                        "hlr": 2144.938,
+                        "hlrSw": null,
+                        "degen": 80,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 1
+                    },
+                    "thunder": {
+                        "deaths": 0,
+                        "dmg": 4371.799,
+                        "hl": 0,
+                        "hlr": 384,
+                        "hlrSw": null,
+                        "degen": 59,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": 0,
+                        "dmg": 3614,
+                        "hl": 0,
+                        "hlr": 11632.998,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 6,
+                        "counterCast": 1,
+                        "counterHit": 1
+                    },
+                    "shadow": {
+                        "deaths": 2,
+                        "dmg": 1634.779,
+                        "hl": 0,
+                        "hlr": 0,
+                        "hlrSw": null,
+                        "degen": 395,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 1
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 14393.899,
+                        "hl": 0,
+                        "hlr": 1198.376,
+                        "hlrSw": null,
+                        "degen": 80,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 1
+                    },
+                    "light": {
+                        "deaths": 2,
+                        "dmg": 8112.6,
+                        "hl": 0,
+                        "hlr": 2342,
+                        "hlrSw": null,
+                        "degen": 40,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 1
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "KuroUsagi#1293",
+                "isHost": false,
+                "slot": 2,
+                "color": 2,
+                "apm": 85,
+                "class": "Druid",
+                "health": 0,
+                "mana": 0,
+                "ability": 10,
+                "ms": 0,
+                "coins": 2,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 9,
+                    "dmg": 37189.295,
+                    "hl": 10608.121,
+                    "hlr": 20782.231,
+                    "hlrSw": null,
+                    "degen": 698,
+                    "addKills": 8,
+                    "counterCast": 7,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 5266.4,
+                        "hl": 0,
+                        "hlr": 1027.865,
+                        "hlrSw": null,
+                        "degen": 115,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 5144.1,
+                        "hl": 900,
+                        "hlr": 1504.796,
+                        "hlrSw": null,
+                        "degen": 129,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": 1,
+                        "dmg": 5714.648,
+                        "hl": 400,
+                        "hlr": 296.898,
+                        "hlrSw": null,
+                        "degen": 64,
+                        "addKills": 0,
+                        "counterCast": 2,
+                        "counterHit": 0
+                    },
+                    "thunder": {
+                        "deaths": 2,
+                        "dmg": 2750,
+                        "hl": 1831.121,
+                        "hlr": 1648.733,
+                        "hlrSw": null,
+                        "degen": 45,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": 1,
+                        "dmg": 4442.499,
+                        "hl": 3077,
+                        "hlr": 4540.765,
+                        "hlrSw": null,
+                        "degen": 70,
+                        "addKills": 1,
+                        "counterCast": 2,
+                        "counterHit": 0
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 1647.149,
+                        "hl": 2700,
+                        "hlr": 3146,
+                        "hlrSw": null,
+                        "degen": 130,
+                        "addKills": 5,
+                        "counterCast": 2,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 7600.499,
+                        "hl": 0,
+                        "hlr": 3806.136,
+                        "hlrSw": null,
+                        "degen": 90,
+                        "addKills": 1,
+                        "counterCast": 1,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 4,
+                        "dmg": 4624,
+                        "hl": 1700,
+                        "hlr": 4811.038,
+                        "hlrSw": null,
+                        "degen": 55,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "carnedeporc#2518",
+                "isHost": false,
+                "slot": 3,
+                "color": 3,
+                "apm": 61,
+                "class": "Shaman",
+                "health": 3,
+                "mana": 0,
+                "ability": 7,
+                "ms": 1,
+                "coins": 0,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 8,
+                    "dmg": 8295.653,
+                    "hl": 60274.617,
+                    "hlr": 33954.113,
+                    "hlrSw": null,
+                    "degen": 272,
+                    "addKills": 4,
+                    "counterCast": 2,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 445.5,
+                        "hl": 4695.972,
+                        "hlr": 579.705,
+                        "hlrSw": null,
+                        "degen": 26,
+                        "addKills": 0,
+                        "counterCast": 1,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 810.6,
+                        "hl": 6717.875,
+                        "hlr": 6096.652,
+                        "hlrSw": null,
+                        "degen": 26,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": 0,
+                        "dmg": 2055.625,
+                        "hl": 9154.912,
+                        "hlr": 4203.867,
+                        "hlrSw": null,
+                        "degen": 42,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "thunder": {
+                        "deaths": 1,
+                        "dmg": 1129.7,
+                        "hl": 5246.69,
+                        "hlr": 2838.918,
+                        "hlrSw": null,
+                        "degen": 24,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": 2,
+                        "dmg": 1400.7,
+                        "hl": 16233.031,
+                        "hlr": 11267.471,
+                        "hlrSw": null,
+                        "degen": 58,
+                        "addKills": 3,
+                        "counterCast": 1,
+                        "counterHit": 0
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 54.128,
+                        "hl": 2882.39,
+                        "hlr": 0,
+                        "hlrSw": null,
+                        "degen": 6,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 1,
+                        "dmg": 834,
+                        "hl": 9038.686,
+                        "hlr": 5833,
+                        "hlrSw": null,
+                        "degen": 32,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 3,
+                        "dmg": 1565.4,
+                        "hl": 6305.061,
+                        "hlr": 3134.5,
+                        "hlrSw": null,
+                        "degen": 58,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "wirmyom#1605",
+                "isHost": false,
+                "slot": 4,
+                "color": 4,
+                "apm": 69,
+                "class": "Priest",
+                "health": 1,
+                "mana": 0,
+                "ability": 0,
+                "ms": 3,
+                "coins": 3,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 3,
+                    "dmg": 6649.27,
+                    "hl": 103203.36,
+                    "hlr": 21675.276999999995,
+                    "hlrSw": null,
+                    "degen": 568,
+                    "addKills": 5,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 1525,
+                        "hl": 3250,
+                        "hlr": 1762,
+                        "hlrSw": null,
+                        "degen": 96,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 1290,
+                        "hl": 8903.894,
+                        "hlr": 208,
+                        "hlrSw": null,
+                        "degen": 88,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": 1,
+                        "dmg": 1761.25,
+                        "hl": 8306.921,
+                        "hlr": 3098.17,
+                        "hlrSw": null,
+                        "degen": 144,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "thunder": {
+                        "deaths": 0,
+                        "dmg": 556.25,
+                        "hl": 12664.42,
+                        "hlr": 4648.482,
+                        "hlrSw": null,
+                        "degen": 48,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": 1,
+                        "dmg": 537.5,
+                        "hl": 30599.904,
+                        "hlr": 5938.999,
+                        "hlrSw": null,
+                        "degen": 48,
+                        "addKills": 2,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "shadow": {
+                        "deaths": 0,
+                        "dmg": 243.27,
+                        "hl": 18642.398,
+                        "hlr": 2430,
+                        "hlrSw": null,
+                        "degen": 96,
+                        "addKills": 2,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 711,
+                        "hl": 7121.228,
+                        "hlr": 2161.028,
+                        "hlrSw": null,
+                        "degen": 48,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 1,
+                        "dmg": 25,
+                        "hl": 13714.595,
+                        "hlr": 1428.598,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "chofffei#3907",
+                "isHost": false,
+                "slot": 5,
+                "color": 5,
+                "apm": 85,
+                "class": "Ice Mage",
+                "health": 1,
+                "mana": 2,
+                "ability": 7,
+                "ms": 5,
+                "coins": 3,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 13,
+                    "dmg": 9277.01,
+                    "hl": 10195.401,
+                    "hlr": 31981.935999999998,
+                    "hlrSw": null,
+                    "degen": 135,
+                    "addKills": 28,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 3,
+                        "dmg": 1624,
+                        "hl": 0,
+                        "hlr": 975,
+                        "hlrSw": null,
+                        "degen": 15,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 746.42,
+                        "hl": 210,
+                        "hlr": 2110,
+                        "hlrSw": null,
+                        "degen": 15,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": 1,
+                        "dmg": 2378.15,
+                        "hl": 3054.292,
+                        "hlr": 3471.92,
+                        "hlrSw": null,
+                        "degen": 20,
+                        "addKills": 4,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "thunder": {
+                        "deaths": 3,
+                        "dmg": 1518.25,
+                        "hl": 0,
+                        "hlr": 2653,
+                        "hlrSw": null,
+                        "degen": 5,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": 3,
+                        "dmg": 1259.7,
+                        "hl": 0,
+                        "hlr": 4815,
+                        "hlrSw": null,
+                        "degen": 20,
+                        "addKills": 3,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 725.65,
+                        "hl": 6931.109,
+                        "hlr": 11415.108,
+                        "hlrSw": null,
+                        "degen": 35,
+                        "addKills": 20,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 506.14,
+                        "hl": 0,
+                        "hlr": 1342.387,
+                        "hlrSw": null,
+                        "degen": 15,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 2,
+                        "dmg": 518.7,
+                        "hl": 0,
+                        "hlr": 5199.521,
+                        "hlrSw": null,
+                        "degen": 10,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "crazyworld#3393",
+                "isHost": false,
+                "slot": 6,
+                "color": 6,
+                "apm": 87,
+                "class": "Ranger",
+                "health": 2,
+                "mana": 1,
+                "ability": 13,
+                "ms": 0,
+                "coins": 16,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 3,
+                    "dmg": 45204.346,
+                    "hl": 0,
+                    "hlr": 19841.005999999998,
+                    "hlrSw": null,
+                    "degen": 0,
+                    "addKills": 67,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 3324.5,
+                        "hl": 0,
+                        "hlr": 1720.463,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 2364,
+                        "hl": 0,
+                        "hlr": 2886.091,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": 0,
+                        "dmg": 4848.719,
+                        "hl": 0,
+                        "hlr": 151,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 6,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "thunder": {
+                        "deaths": 0,
+                        "dmg": 5282.217,
+                        "hl": 0,
+                        "hlr": 4825.895,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": 1,
+                        "dmg": 6271.426,
+                        "hl": 0,
+                        "hlr": 6338.333,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 15,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "shadow": {
+                        "deaths": 0,
+                        "dmg": 1884.518,
+                        "hl": 0,
+                        "hlr": 1867.815,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 28,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 0,
+                        "dmg": 9294.296,
+                        "hl": 0,
+                        "hlr": 701.409,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 16,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 2,
+                        "dmg": 11934.67,
+                        "hl": 0,
+                        "hlr": 1350,
+                        "hlrSw": null,
+                        "degen": 0,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            },
+            {
+                "name": "Reserved#11570",
+                "isHost": false,
+                "slot": 7,
+                "color": 7,
+                "apm": 129,
+                "class": "Paladin",
+                "health": 0,
+                "mana": 2,
+                "ability": 11,
+                "ms": 0,
+                "coins": 1,
+                "bossKills": 8,
+                "statsOverall": {
+                    "deaths": 5,
+                    "dmg": 15814.738,
+                    "hl": 50578.486999999994,
+                    "hlr": 58915.255000000005,
+                    "hlrSw": null,
+                    "degen": 777,
+                    "addKills": 5,
+                    "counterCast": 0,
+                    "counterHit": 0
+                },
+                "statsBoss": {
+                    "fire": {
+                        "deaths": 0,
+                        "dmg": 1449,
+                        "hl": 1453.373,
+                        "hlr": 797.713,
+                        "hlrSw": null,
+                        "degen": 100,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "water": {
+                        "deaths": 0,
+                        "dmg": 1093,
+                        "hl": 6033.489,
+                        "hlr": 8603.489,
+                        "hlrSw": null,
+                        "degen": 51,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "brute": {
+                        "deaths": 0,
+                        "dmg": 928.5,
+                        "hl": 5700,
+                        "hlr": 8931.052,
+                        "hlrSw": null,
+                        "degen": 127,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "thunder": {
+                        "deaths": 0,
+                        "dmg": 1228,
+                        "hl": 9253.628,
+                        "hlr": 10570.833,
+                        "hlrSw": null,
+                        "degen": 83,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "druid": {
+                        "deaths": 2,
+                        "dmg": 3690,
+                        "hl": 10199.999,
+                        "hlr": 8632.983,
+                        "hlrSw": null,
+                        "degen": 79,
+                        "addKills": 3,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "shadow": {
+                        "deaths": 1,
+                        "dmg": 2838.638,
+                        "hl": 11337.998,
+                        "hlr": 14013.389,
+                        "hlrSw": null,
+                        "degen": 232,
+                        "addKills": 1,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ice": {
+                        "deaths": 1,
+                        "dmg": 1390,
+                        "hl": 1200,
+                        "hlr": 1737.796,
+                        "hlrSw": null,
+                        "degen": 50,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "light": {
+                        "deaths": 1,
+                        "dmg": 3197.6,
+                        "hl": 5400,
+                        "hlr": 5628,
+                        "hlrSw": null,
+                        "degen": 55,
+                        "addKills": 0,
+                        "counterCast": 0,
+                        "counterHit": 0
+                    },
+                    "ancient": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    },
+                    "demonic": {
+                        "deaths": null,
+                        "dmg": null,
+                        "hl": null,
+                        "hlr": null,
+                        "hlrSw": null,
+                        "degen": null,
+                        "addKills": null,
+                        "counterCast": null,
+                        "counterHit": null
+                    }
+                }
+            }
+        ],
+        "bosses": {
+            "fire": {
+                "startTimes": [
+                    135
+                ],
+                "wipeTimes": [],
+                "killTime": 207
+            },
+            "water": {
+                "startTimes": [
+                    295
+                ],
+                "wipeTimes": [],
+                "killTime": 349
+            },
+            "brute": {
+                "startTimes": [
+                    437
+                ],
+                "wipeTimes": [],
+                "killTime": 509
+            },
+            "thunder": {
+                "startTimes": [
+                    599
+                ],
+                "wipeTimes": [],
+                "killTime": 710
+            },
+            "druid": {
+                "startTimes": [
+                    800
+                ],
+                "wipeTimes": [],
+                "killTime": 940
+            },
+            "shadow": {
+                "startTimes": [
+                    1394
+                ],
+                "wipeTimes": [],
+                "killTime": 1522
+            },
+            "ice": {
+                "startTimes": [
+                    1228
+                ],
+                "wipeTimes": [],
+                "killTime": 1303
+            },
+            "light": {
+                "startTimes": [
+                    1030
+                ],
+                "wipeTimes": [],
+                "killTime": 1137
+            },
+            "ancient": {
+                "startTimes": [],
+                "wipeTimes": [],
+                "killTime": null
+            },
+            "demonic": {
+                "startTimes": [],
+                "wipeTimes": [],
+                "killTime": null
+            }
+        },
+        "bossKills": 8,
+        "totalWipes": 0,
+        "remakeData": false,
+        "incomplete": false,
+        "extensionData": {
+            "schema": 1,
+            "bosses": {
+                "sylvanas": {
+                    "name": "Sylvanas",
+                    "recorded": false,
+                    "startTimes": [],
+                    "wipeTimes": [],
+                    "killTime": null,
+                    "players": []
+                },
+                "wind": {
+                    "name": "Wind boss",
+                    "recorded": false,
+                    "startTimes": [],
+                    "wipeTimes": [],
+                    "killTime": null,
+                    "players": []
+                },
+                "ilgynoth": {
+                    "name": "Ilgynoth",
+                    "recorded": false,
+                    "startTimes": [],
+                    "wipeTimes": [],
+                    "killTime": null,
+                    "players": []
+                },
+                "patios": {
+                    "name": "Patio & Noway, Architects of Disaster",
+                    "recorded": false,
+                    "startTimes": [],
+                    "wipeTimes": [],
+                    "killTime": null,
+                    "players": []
+                }
+            },
+            "unmappedEvents": []
+        },
+        "terminalOutcome": "winner"
     }
 }
