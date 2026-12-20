@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const names={wind:'Vaelor, the Gale Reaver',sylvanas:'Sylvanas',ilgynoth:'Ilgynoth'};
+const names={wind:'Vaelor, the Gale Reaver',sylvanas:'Sylvanas',ilgynoth:'Ilgynoth',patios:'Architects of Disaster (Tinker & Alchemist)'};
 function collect(replays,id,difficulty){
  const rows=[];
  for(const replay of Object.values(replays||{})){

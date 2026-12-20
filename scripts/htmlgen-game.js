@@ -232,6 +232,29 @@ function generateHtmlOverallStats(replays, replay, players)
 	return html;
 }
 
+function generateHtmlTinker(replay)
+{
+	const boss = replay.extensionData?.bosses?.patios;
+	if (!boss?.recorded) return "";
+	const starts = boss.startTimes.filter(t => t <= boss.killTime);
+	const duration = boss.killTime != null && starts.length ? boss.killTime - Math.max(...starts) : null;
+	const result = duration != null ? "Cleared in " + duration + "s" :
+		boss.wipeTimes.length ? "Wipe recorded" : "Outcome unconfirmed";
+	let html = `<h2><a href="../boss/?b=patios&d=${encodeURIComponent(replay.difficulty)}">Architects of Disaster (Tinker &amp; Alchemist)</a></h2>`;
+	html += `<p>${result} · Attempts: ${boss.startTimes.length} · Wipes: ${boss.wipeTimes.length}</p>`;
+	if (!boss.players.length) return html;
+	html += '<table><tr><th>Player</th><th>Damage</th><th>Healing</th><th>Healing received</th><th>Degen</th><th>Deaths</th><th>Add kills</th><th>Counter hits / casts</th></tr>';
+	const value = n => Number.isFinite(n) ? n.toLocaleString('en-US') : "—";
+	for (const player of boss.players) {
+		const name = String(player.name).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+		const s = player.stats;
+		html += `<tr><td>${name}</td>`;
+		for (const n of [s.dmg, s.hl, s.hlr, s.degen, s.deaths, s.addKills]) html += `<td>${value(n)}</td>`;
+		html += `<td>${value(s.counterHit)} / ${value(s.counterCast)}</td></tr>`;
+	}
+	return html + '</table>';
+}
+
 function generateHtmlBoss(replays, replay, players, boss, left)
 {
 	const bossData = replay.bosses[boss];
@@ -314,6 +337,7 @@ function generateHtml(replays, players, replayId, inCache)
 	let left = true;
 	for (let i = 0; i < BOSSES_SORTED.length; i++) {
 		const boss = BOSSES_SORTED[i];
+		if (boss === BOSS.DRUID) html += generateHtmlTinker(replay);
 		const bossData = replay.bosses[boss];
 		if (bossData.killTime != null) {
 			html += generateHtmlBoss(replays, replay, players, boss, left);
