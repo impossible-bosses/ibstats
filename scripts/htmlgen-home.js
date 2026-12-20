@@ -229,11 +229,13 @@ function generateHtml(replays, players, activeTab)
 	html += `</div>`; // thinWrapper
 	html += `<br><br>`;
 
+	const displayed = replaysDescending.map(displayReplay);
 	let left = true;
-	for (let i = 0; i < BOSSES_SORTED.length; i++) {
-		const boss = BOSSES_SORTED[i];
-		let innerHtml = generateHtmlBoss(replaysDescending, players, boss);
-		html += generateHtmlBossFrame(boss, left, "", innerHtml, ".");
+	for (let i = 0; i < DISPLAY_BOSSES.length; i++) {
+		const boss = DISPLAY_BOSSES[i];
+		const runs = EXTRA_BOSSES[boss] ? displayed.filter(r=>r.bosses[boss]?.killTime != null) : displayed;
+		let innerHtml = generateHtmlBoss(runs, players, boss);
+		html += generateHtmlBossFrame(boss, left, "", innerHtml, ".", bossDefaultDifficulty(boss, displayed));
 		left = !left;
 	}
 	html += `</div>`; // tab

@@ -113,7 +113,7 @@ function generateHtmlRankedStat(replaysDescending, players, replay, playerIndex,
 // Use boss=null for overall stats
 function generateHtmlStatsTable(replays, replay, players, boss)
 {
-	const replaysDescending = toReplayListDescending(replays);
+	const replaysDescending = EXTRA_BOSSES[boss] ? Object.values(replays).filter(r=>r?.bosses[boss]?.killTime != null) : toReplayListDescending(replays);
 	const killTime = replayGetBossKillTime(replay, boss);
 
 	let html = "";
@@ -134,7 +134,7 @@ function generateHtmlStatsTable(replays, replay, players, boss)
 		}
 		html += `<tr class="playerRow${rowLighterOrNot}">`;
 		html += generateHtmlPlayer(players, p);
-		if (boss != null && pb.deaths != null) {
+		if (killTime != null && pb.deaths != null) {
 			html += `<td>`;
 			html += generateHtmlRankedStat(replaysDescending, players, replay, i, boss, p.class, pb.deaths, statFunctionDeaths, true, intToStringMaybeNull, "death", "rankStatInTable");
 			html += `</td>`;
@@ -145,8 +145,8 @@ function generateHtmlStatsTable(replays, replay, players, boss)
 		html += `<td>${floatToStringMaybeNull(pb.dmg)}</td>`;
 		if (boss != null) {
 			html += `<td>`;
-			if (killTime != null && pb.dmg != null) {
-				const dps = pb.dmg / killTime;
+			const dps = statFunctionDps(replay, i, boss);
+			if (dps != null) {
 				html += generateHtmlRankedStat(replaysDescending, players, replay, i, boss, p.class, dps, statFunctionDps, true, floatTo3DigitStringMaybeNull, "DPS", "rankStatInTable");
 			} else {
 				html += `-`;
@@ -156,8 +156,8 @@ function generateHtmlStatsTable(replays, replay, players, boss)
 		html += `<td>${floatToStringMaybeNull(pb.hl)}</td>`;
 		if (boss != null) {
 			html += `<td>`;
-			if (killTime != null && pb.hl != null) {
-				const hps = pb.hl / killTime;
+			const hps = statFunctionHps(replay, i, boss);
+			if (hps != null) {
 				html += generateHtmlRankedStat(replaysDescending, players, replay, i, boss, p.class, hps, statFunctionHps, true, floatTo3DigitStringMaybeNull, "HPS", "rankStatInTable");
 			} else {
 				html += `-`;
@@ -168,8 +168,8 @@ function generateHtmlStatsTable(replays, replay, players, boss)
 		html += `<td>${floatToStringMaybeNull(pb.degen)}</td>`;
 		if (boss != null) {
 			html += `<td>`;
-			if (killTime != null && pb.degen != null) {
-				const degenps = pb.degen / killTime;
+			const degenps = statFunctionDegenPerSec(replay, i, boss);
+			if (degenps != null) {
 				html += generateHtmlRankedStat(replaysDescending, players, replay, i, boss, p.class, degenps, statFunctionDegenPerSec, true, floatTo3DigitStringMaybeNull, "degenps", "rankStatInTable");
 			} else {
 				html += `-`;
@@ -179,8 +179,8 @@ function generateHtmlStatsTable(replays, replay, players, boss)
 		if (boss != null && pb.addKills != null) {
 			html += `<td>${intToStringMaybeNull(pb.addKills)}</td>`;
 			html += `<td>`;
-			if (killTime != null) {
-				const akpm = pb.addKills / killTime * 60;
+			const akpm = statFunctionAddKillsPerMin(replay, i, boss);
+			if (akpm != null) {
 				html += generateHtmlRankedStat(replaysDescending, players, replay, i, boss, p.class, akpm, statFunctionAddKillsPerMin, true, floatTo3DigitStringMaybeNull, "AKPM", "rankStatInTable");
 			} else {
 				html += `n/a`;
@@ -243,18 +243,22 @@ function generateHtmlBoss(replays, replay, players, boss, left)
 	else if (numWipes > 1) {
 		continuesStr = `${numWipes} wipes | `;
 	}
-	const killTime = bossData.killTime - bossData.startTimes[bossData.startTimes.length - 1];
+	const killTime = replayGetBossKillTime(replay, boss);
 
-	const replaysDescending = toReplayListDescending(replays);
-	const titleRight = continuesStr + generateHtmlRankedStat(replaysDescending, null, replay, null, boss, null, killTime, statFunctionKillTime, false, secondsToTimestamp, "kill time", "rankKillTime");
+	const replaysDescending = EXTRA_BOSSES[boss] ? Object.values(replays).filter(r=>r?.bosses[boss]?.killTime != null) : toReplayListDescending(replays);
+	const titleRight = killTime == null ? (numWipes ? "Wipe recorded" : "No confirmed kill") : continuesStr + generateHtmlRankedStat(replaysDescending, null, replay, null, boss, null, killTime, statFunctionKillTime, false, secondsToTimestamp, "kill time", "rankKillTime");
 
-	const innerHtml = generateHtmlStatsTable(replays, replay, players, boss);
+	let innerHtml = generateHtmlStatsTable(replays, replay, players, boss);
+	if (EXTRA_BOSSES[boss] && numWipes) {
+		innerHtml += "<p>Totals include all attempts. Rates use recorded combat time. Kill time covers the final attempt.</p>";
+	}
 
-	return generateHtmlBossFrame(boss, left, titleRight, innerHtml, "..");
+	return generateHtmlBossFrame(boss, left, titleRight, innerHtml, "..", replay.difficulty);
 }
 
 function generateHtml(replays, players, replayId, inCache)
 {
+	replays = Object.fromEntries(Object.entries(replays).map(([id,r])=>[id,displayReplay(r)]));
 	const replay = replays[replayId];
 
 	if (replay == null) {
@@ -312,13 +316,13 @@ function generateHtml(replays, players, replayId, inCache)
 	html += `<br><br><br>`;
 
 	let left = true;
-	for (let i = 0; i < BOSSES_SORTED.length; i++) {
-		const boss = BOSSES_SORTED[i];
+	for (let i = 0; i < DISPLAY_BOSSES.length; i++) {
+		const boss = DISPLAY_BOSSES[i];
 		const bossData = replay.bosses[boss];
-		if (bossData.killTime != null) {
+		if (bossData && (bossData.killTime != null || EXTRA_BOSSES[boss])) {
 			html += generateHtmlBoss(replays, replay, players, boss, left);
+			left = !left;
 		}
-		left = !left;
 	}
 
 	html += `<br><br><br><br><br>`;

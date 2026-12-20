@@ -109,6 +109,7 @@ const MAP_VERSION = {
 	V1_13_1: 1131,
 	V1_13_2: 1132,
 	V1_13_3: 1133,
+	V1_13_5: 1135,
 };
 
 const WC3_VERSION = {
@@ -143,10 +144,13 @@ function compareDifficulties(d1, d2)
 
 function mapFileToVersion(file)
 {
-	if (file === "Impossible.Bosses.v1.13.0.w3x") return MAP_VERSION.V1_13_0;
-	if (file === "Impossible.Bosses.v1.13.3.w3x") return MAP_VERSION.V1_13_3;
-	if (file === "Impossible.Bosses.v1.13.2.w3x") return MAP_VERSION.V1_13_2;
-	if (file === "Impossible.Bosses.v1.13.1.w3x" || /^IB_1\.13\.1_R\d+_(NORMAL|DEBUG)_TEST\.w3x$/i.test(file)) return MAP_VERSION.V1_13_1;
+	// Preserve stored IDs (1135 = 1.13.5) without mapping 1.13.10 to 1.14.0.
+	const release = /^Impossible\.Bosses\.v1\.13\.(0|[1-9][0-9]*)\.w3x$/.exec(file);
+	if (release) {
+		const id = Number("113" + release[1]);
+		return Number.isSafeInteger(id) ? id : null;
+	}
+	if (/^IB_1\.13\.1_R\d+_(NORMAL|DEBUG)_TEST\.w3x$/i.test(file)) return MAP_VERSION.V1_13_1;
 	if (file == "Impossible.Bosses.v1.10.5.w3x" || file == "Impossible.Bosses.v1.10.5 (1).w3x" || file == "Impossible.Bosses.v1.10.5-ent.w3x" || file == "Impossible.Bosses.v1.10.5_1.28Fix.w3x") {
 		return MAP_VERSION.V1_10_5;
 	}
@@ -329,12 +333,16 @@ function classToIconPath(c, imagesPath)
 	return path;
 }
 
+function release113Patch(id) {
+	if (!Number.isSafeInteger(id)) return null;
+	const match = /^113(0|[1-9][0-9]*)$/.exec(String(id));
+	return match ? Number(match[1]) : null;
+}
+
 function mapVersionToString(v)
 {
-	if (v === MAP_VERSION.V1_13_0) return "1.13.0";
-	if (v === MAP_VERSION.V1_13_1) return "1.13.1";
-	if (v === MAP_VERSION.V1_13_3) return "1.13.3";
-	if (v === MAP_VERSION.V1_13_2) return "1.13.2";
+	const patch = release113Patch(v);
+	if (patch !== null) return "1.13." + patch;
 	if (v == MAP_VERSION.V1_10_5) {
 		return "1.10.5";
 	}
@@ -505,8 +513,10 @@ function parseWc3StatsPlayerData(data)
 
 // Dedicated extension schema. These names are supported contracts, not proof
 // that released maps already emit these events/variables.
-function parseExtensionData(game) {
+function parseExtensionData(game, mapVersion) {
  const definitions = {sylvanas: 'Sylvanas', wind: 'Wind boss', ilgynoth: 'Ilgynoth'};
+ // The official map publishes the Gaia replacement under the W3MMD key patios.
+ if(release113Patch(mapVersion)>=5) definitions.patios='Patio & Noway, Architects of Disaster';
  const bosses = Object.fromEntries(Object.entries(definitions).map(([id,name]) => [id,
   {name, recorded:false, startTimes:[], wipeTimes:[], killTime:null, players:[]}]));
  const baseEvents=[],unmappedEvents=[];
@@ -514,7 +524,7 @@ function parseExtensionData(game) {
  for(const event of game.events) {
   const name=event.args?.length===1 ? String(event.args[0]).toLowerCase() : null;
   if(Object.values(BOSS).includes(name)) {baseEvents.push(event);continue;}
-  const record=bosses[name],kind=event.event?.eventName;
+  const record=Object.hasOwn(bosses,name) ? bosses[name] : null,kind=event.event?.eventName;
   if(!record || !['bossEngage','bossWipe','bossKill'].includes(kind) || !Number.isFinite(event.time)) {
    unmappedEvents.push({name,kind,time:event.time});continue;
   }
@@ -530,6 +540,10 @@ function parseExtensionData(game) {
    values[key]=typeof value==='number'&&Number.isFinite(value)?value:null;
    if(values[key]!==null)present=true;
   }
+  if(id==='patios' && Number.isFinite(vars.patiosBosstime)){
+   values.bossTime=vars.patiosBosstime;
+   present=true;
+  }
   if(present){record.recorded=true;record.players.push({name:player.name,stats:values});}
  }
  return {baseEvents,extensionData:{schema:1,bosses,unmappedEvents}};
@@ -544,14 +558,14 @@ function parseWc3StatsReplayData(data)
 {
 	let game = data.body.data.game;
 	const mapVersion = mapFileToVersion(game.map);
-	const campaignRules = mapVersion === MAP_VERSION.V1_13_3 || mapVersion === MAP_VERSION.V1_13_2 || (mapVersion === MAP_VERSION.V1_13_1 &&
+	const campaignRules = release113Patch(mapVersion) >= 2 || (mapVersion === MAP_VERSION.V1_13_1 &&
 		game.players.some(player => String(player.variables?.ibCampaignRules) === "11"));
 	let extensionData = null;
 	if (mapVersion >= 1130) {
-		const extra = parseExtensionData(game);
+		const extra = parseExtensionData(game, mapVersion);
 		extensionData = extra.extensionData;
 		// Earlier builds could also publish a stock kill under the replaced name.
-		const replacement = {[BOSS.BRUTE]: "wind", [BOSS.ANCIENT]: "sylvanas"};
+		const replacement = {[BOSS.BRUTE]: "wind", [BOSS.DRUID]: "patios", [BOSS.ANCIENT]: "sylvanas"};
 		const engaged = new Set(extra.baseEvents
 			.filter(event => event.event.eventName === "bossEngage")
 			.map(event => event.args[0].toLowerCase()));
@@ -786,6 +800,7 @@ function parseWc3StatsReplayData(data)
 	if (extensionData) {
 		const clears = new Map();
 		const extensions = [[BOSS.BRUTE, "wind"], [BOSS.ANCIENT, "sylvanas"]];
+		if (extensionData.bosses.patios) extensions.push([BOSS.DRUID, "patios"]);
 		if (hardCampaign) extensions.push(["ilgynoth", "ilgynoth"]);
 		for (const [slot, boss] of extensions) {
 			const record = extensionData.bosses[boss];
